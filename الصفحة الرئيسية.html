@@ -1,0 +1,511 @@
+<!DOCTYPE html> 
+<html lang="ar" dir="rtl" data-theme="dark"> 
+<head> 
+    <meta charset="UTF-8"> 
+    <title>متجر موسيقاتي للآلات الموسيقية</title> 
+     
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style> 
+        :root { 
+            --خلفية-الشريط: #1a1a1a; 
+            --لون-النص: #ffffff; 
+            --اللون-البرتقالي: #ff6b00; 
+        } 
+
+        [data-theme="light"] { 
+            --خلفية-الشريط: #ffffff; 
+            --لون-النص: #121212; 
+        } 
+
+        .navbar { 
+            background-color: var(--خلفية-الشريط); 
+            padding: 10px 20px; 
+            display: flex; 
+            justify-content: space-between;  
+            align-items: center; 
+            border-bottom: 4px solid var(--اللون-البرتقالي); 
+            position: sticky; 
+            top: 0; 
+            z-index: 100; 
+            direction: rtl !important; 
+        } 
+
+        .logo { 
+            font-size: 24px; 
+            font-weight: bold; 
+            color: var(--اللون-البرتقالي); 
+            text-decoration: none; 
+            flex-shrink: 0; 
+        } 
+
+        .nav-controls { 
+            display: flex; 
+            align-items: center; 
+            gap: 15px; 
+        } 
+
+        .nav-links { 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            gap: 12px; 
+            flex-grow: 1; 
+        } 
+
+        .nav-item-wrapper { 
+            display: flex; 
+            flex-direction: column; 
+            align-items: center; 
+            justify-content: center; 
+        } 
+
+        .lang-translation-text { 
+            display: none; 
+            font-size: 11px; 
+            font-weight: bold; 
+            color: var(--اللون-البرتقالي); 
+            margin-top: 4px; 
+            text-transform: uppercase; 
+        } 
+
+        html[lang="en"] .lang-translation-text { 
+            display: block; 
+        } 
+
+        .nav-btn-img { 
+            background: none; 
+            border: none; 
+            padding: 0; 
+            cursor: pointer; 
+            display: flex; 
+            align-items: center; 
+        } 
+
+        .nav-btn-img img { 
+            height: 38px; 
+            width: auto; 
+            border-radius: 20px; 
+            transition: transform 0.2s, background-color 0.3s; 
+        } 
+
+        [data-theme="light"] .nav-btn-img img { 
+            background-color: #ffffff; 
+            box-shadow: 0 0 0 2px #ffffff; 
+        } 
+
+        .nav-btn-img:hover img { 
+            transform: scale(1.05); 
+        } 
+
+        .custom-orange-btn { 
+            background-color: var(--اللون-البرتقالي); 
+            color: #000000; 
+            border: 2px solid #000000; 
+            height: 36px; 
+            padding: 0 20px; 
+            border-radius: 20px; 
+            font-weight: bold; 
+            font-size: 14px; 
+            cursor: pointer; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            white-space: nowrap; 
+            transition: transform 0.2s; 
+        } 
+         
+        .custom-orange-btn:hover { 
+            transform: scale(1.05); 
+        } 
+
+        .custom-cart-btn { 
+            background-color: #222222; 
+            border: 2px solid var(--اللون-البرتقالي); 
+            color: #ffffff; 
+            height: 36px; 
+            padding: 0 15px; 
+            border-radius: 20px; 
+            cursor: pointer; 
+            display: flex; 
+            align-items: center; 
+            gap: 8px; 
+            font-weight: bold; 
+            font-size: 14px; 
+            transition: transform 0.2s; 
+        } 
+         
+        .custom-cart-btn:hover { 
+            transform: scale(1.05); 
+        } 
+
+        [data-theme="light"] .custom-cart-btn { 
+            background-color: #f5f5f5; 
+            color: #000000; 
+        } 
+
+        .cart-badge { 
+            background-color: var(--اللون-البرتقالي); 
+            color: #000000; 
+            font-size: 12px; 
+            font-weight: bold; 
+            padding: 1px 7px; 
+            border-radius: 50%; 
+        } 
+
+        .control-btn { 
+            background-color: transparent; 
+            color: var(--لون-النص); 
+            border: 2px solid var(--اللون-البرتقالي); 
+            padding: 5px 10px; 
+            border-radius: 20px; 
+            cursor: pointer; 
+            font-size: 12px; 
+            font-weight: bold; 
+            white-space: nowrap; 
+        } 
+
+        .main-space { 
+            flex: 1;  
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            padding: 40px; 
+        } 
+
+        .welcome-box { 
+            text-align: center; 
+            background-color: rgba(0, 0, 0, 0.65);  
+            padding: 40px; 
+            border-radius: 15px; 
+            max-width: 650px; 
+            border: 1px solid rgba(255, 107, 0, 0.3); 
+        } 
+
+        [data-theme="light"] .welcome-box { 
+            background-color: rgba(255, 255, 255, 0.9); 
+        } 
+
+        .welcome-box h1 { 
+            color: var(--اللون-البرتقالي); 
+            font-size: 38px; 
+            margin-bottom: 15px; 
+        } 
+
+        .cart-modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-color: rgba(0, 0, 0, 0.8); z-index: 1000; justify-content: center; align-items: center; } 
+        .cart-modal-content { background-color: #222; color: #fff; border: 3px solid var(--اللون-البرتقالي); border-radius: 15px; width: 90%; max-width: 500px; padding: 20px; direction: rtl; } 
+         
+        .cart-items-list { max-height: 200px; overflow-y: auto; margin-bottom: 15px; } 
+        .cart-item-row { display: flex; align-items: center; justify-content: space-between; background-color: #1a1a1a; padding: 10px; border-radius: 8px; margin-bottom: 8px; border-right: 4px solid var(--اللون-البرتقالي); } 
+        .cart-btn-action { background-color: var(--اللون-البرتقالي); color: black; border: none; padding: 10px 20px; border-radius: 25px; font-weight: bold; cursor: pointer; width: 48%; } 
+
+        .footer { 
+            background-color: var(--خلفية-الشريط); 
+            border-top: 3px solid var(--اللون-البرتقالي); 
+            padding: 30px 20px; 
+            display: flex; 
+            justify-content: space-around; 
+            flex-wrap: wrap; 
+            gap: 20px; 
+        } 
+
+        .footer-box { 
+            min-width: 250px; 
+        } 
+
+        .footer-box h3 { 
+            color: var(--اللون-البرتقالي); 
+            margin-bottom: 12px; 
+            font-size: 18px; 
+        } 
+
+        .footer-box p { 
+            color: var(--لون-النص); 
+            font-size: 14px; 
+            margin: 6px 0; 
+            line-height: 1.5; 
+            opacity: 0.8; 
+        } 
+
+        .map-container { 
+            width: 100%; 
+            max-width: 280px;  
+            height: 150px;     
+            margin-top: 10px; 
+            border: 3px solid var(--اللون-البرتقالي); 
+            border-radius: 8px; 
+            overflow: hidden; 
+            box-shadow: 0 4px 10px rgba(0,0,0,0.5); 
+        } 
+
+        .map-container iframe { 
+            width: 100%; 
+            height: 100%; 
+            border: 0; 
+            display: block; 
+        }
+
+      
+        .social-media-box {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .social-links-wrapper {
+            display: flex;
+            gap: 15px;
+            margin-top: 10px;
+        }
+
+        .social-circle-btn {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 45px;
+            height: 45px;
+            background-color: #ffffff; 
+            border-radius: 50%;
+            text-decoration: none;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .social-circle-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0px 4px 10px rgba(255, 107, 0, 0.4);
+        }
+
+        .social-circle-btn i {
+            font-size: 20px;
+            color: #4a356e; 
+        }
+    </style> 
+</head> 
+<body> 
+
+    <nav class="navbar"> 
+        <div class="nav-controls"> 
+            <button class="control-btn" id="btn-lang" onclick="toggleLanguage()">English</button> 
+            <button class="control-btn" id="btn-theme" onclick="toggleTheme()">الوضع المضيء</button> 
+        </div> 
+
+        <div class="nav-links"> 
+            <div class="nav-item-wrapper"> 
+                <button class="nav-btn-img" id="nav-home" onclick="location.href='الصفحة الرئيسية.html'" title="الرئيسية"> 
+                    <img src="../ازرار/الرئيسية.png" alt="الرئيسية"> 
+                </button> 
+                <span class="lang-translation-text">Home</span> 
+            </div> 
+
+            <div class="nav-item-wrapper"> 
+                <button class="nav-btn-img" id="nav-shop" onclick="location.href='المتجر.html'" title="المتجر"> 
+                    <img src="../ازرار/المتجر.png" alt="المتجر"> 
+                </button> 
+                <span class="lang-translation-text">Store</span> 
+            </div> 
+
+            <div class="nav-item-wrapper"> 
+                <button class="nav-btn-img" id="nav-gifts" onclick="location.href='الهدايا.html'" title="الهدايا"> 
+                    <img src="../ازرار/الهدايا.png" alt="الهدايا"> 
+                </button> 
+                <span class="lang-translation-text">Gifts</span> 
+            </div> 
+
+            <div class="nav-item-wrapper"> 
+                <button class="nav-btn-img" id="nav-offers" onclick="location.href='العروض الخاصة .html'" title="العروض الخاصة"> 
+                    <img src="../ازرار/العروض الخاصة.png" alt="العروض الخاصة"> 
+                </button> 
+                <span class="lang-translation-text" id="txt-offers-btn">العروض الخاصة</span> 
+            </div> 
+
+             <div class="nav-item-wrapper"> 
+                <button class="nav-btn-img" id="nav-offers" onclick="location.href=' من نحن.html'" title="العروض الخاصة"> 
+                    <img src="../ازرار/من نحن.png" alt="العروض الخاصة"> 
+                </button> 
+                <span class="lang-translation-text" id="txt-offers-btn">من نحن</span> 
+            </div> 
+
+            <div class="nav-item-wrapper"> 
+                <button class="nav-btn-img" id="nav-contact" onclick="location.href='تواصل معنا.html'" title="تواصل معنا"> 
+                    <img src="../ازرار/تواصل معنا.png" alt="تواصل معنا"> 
+                </button> 
+                <span class="lang-translation-text">Contact</span> 
+            </div> 
+
+            <div class="nav-item-wrapper"> 
+                <button class="custom-cart-btn" id="nav-cart" onclick="openCartModal()" title="سلة الطلبات"> 
+                    <span>🛒</span> 
+                    <span id="txt-cart-btn">السلة</span> 
+                    <span class="cart-badge" id="cart-counter">0</span> 
+                </button> 
+                <span class="lang-translation-text">Cart</span> 
+            </div> 
+        </div> 
+
+        <a href="#" class="logo" id="logoText">موسيقاتي</a> 
+    </nav> 
+
+    <main class="main-space"> 
+        <div class="welcome-box"> 
+            <h1 id="main-title">مرحباً بك في متجر موسيقاتي للآلات الموسيقية</h1> 
+        </div> 
+    </main> 
+
+    <div class="cart-modal" id="cartModal"> 
+        <div class="cart-modal-content" id="cartModalContent"> 
+            <h3 style="color: var(--اللون-البرتقالي);" id="cart-modal-title">محتويات سلة طلباتك</h3> 
+            <div class="cart-items-list" id="cartItemsContainer"> 
+                <p style='text-align:center; color:#aaa; padding:10px;' id="cart-empty-text">السلة فارغة حالياً!</p> 
+            </div> 
+            <div style="display:flex; justify-content:space-between; margin-top:15px; font-weight:bold;"> 
+                <span id="txt-total-label">المجموع الإجمالي:</span> 
+                <span>0 JOD</span> 
+            </div> 
+            <div style="display: flex; justify-content: space-between; margin-top: 15px;"> 
+                <button class="cart-btn-action" style="background-color:#d9534f; color:#fff;" id="btn-clear" onclick="document.getElementById('cartModal').style.display='none'">إغلاق</button> 
+                <button class="cart-btn-action" id="btn-confirm" onclick="alert(document.documentElement.getAttribute('lang') === 'ar' ? 'جاري شحن طلبك!' : 'Your order is being prepared!')">تأكيد الطلب</button> 
+            </div> 
+        </div> 
+    </div> 
+
+    <footer class="footer"> 
+        <div class="footer-box"> 
+            <h3 id="footer-contact-title">تواصل معنا</h3> 
+            <p id="footer-phone">📞 هاتف: +962 6 222 5229</p> 
+            <p id="footer-mobile">📱 خلوي: +962 78 060 4466</p> 
+            <p id="footer-email">✉️ إيميل: info@mosiqati.com</p> 
+        </div> 
+         
+        <div class="footer-box"> 
+            <h3 id="footer-map-title">خريطة الموقع</h3> 
+            <div class="map-container"> 
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d13538.89485977647!2d35.92348857234293!3d31.968391269040268!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x45f940f19ee6a051%3A0x9999a93aa5bf7f45!2zTW9zaXFhdGkg2YXZiNiz2YrZgtin2KrZiiAoTXVzaWMgU3RvcmUp!5e0!3m2!1sar!2sjo!4v1780182308736!5m2!1sar!2sjo" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe> 
+            </div> 
+        </div> 
+         
+        <div class="footer-box"> 
+            <h3 id="footer-about-title">عن متجر المتجر</h3> 
+            <p id="footer-about-desc">نحن متخصصون في توفير الآلات الموسيقية لكافة الطلاب والمحترفين بأعلى معايير الجودة.</p> 
+        </div>
+
+        <div class="footer-box social-media-box">
+            <h3 id="footer-social-title">تابعنا على</h3>
+            <div class="social-links-wrapper">
+                <a href="https://www.youtube.com/channel/UCjvgZA9kYAaY_duG5BxWIeg" target="_blank" class="social-circle-btn" title="YouTube">
+                    <i class="fab fa-youtube"></i>
+                </a>
+                <a href="https://www.instagram.com/mosiqati/" target="_blank" class="social-circle-btn" title="Instagram">
+                    <i class="fab fa-instagram"></i>
+                </a>
+                <a href="https://www.facebook.com/mosiqati#" target="_blank" class="social-circle-btn" title="Facebook">
+                    <i class="fab fa-facebook-f"></i>
+                </a>
+            </div>
+        </div> 
+    </footer> 
+
+    <script> 
+        function toggleTheme() { 
+            const root = document.documentElement; 
+            const btn = document.getElementById('btn-theme'); 
+            const currentTheme = root.getAttribute('data-theme'); 
+            const currentLang = root.getAttribute('lang'); 
+             
+            if (currentTheme === 'dark') { 
+                root.setAttribute('data-theme', 'light'); 
+                btn.innerText = (currentLang === 'en') ? "Dark Mode" : "الوضع الداكن"; 
+            } else { 
+                root.setAttribute('data-theme', 'dark'); 
+                btn.innerText = (currentLang === 'en') ? "Light Mode" : "الوضع المضيء"; 
+            } 
+        } 
+
+        function openCartModal() { 
+            document.getElementById('cartModal').style.display = "flex"; 
+        } 
+
+        window.onclick = function(event) { 
+            if (event.target == document.getElementById('cartModal')) { 
+                document.getElementById('cartModal').style.display = "none"; 
+            } 
+        } 
+
+        function toggleLanguage() { 
+            const root = document.documentElement; 
+            const btnLang = document.getElementById('btn-lang'); 
+            const btnTheme = document.getElementById('btn-theme'); 
+            const cartModalContent = document.getElementById('cartModalContent');
+            const currentTheme = root.getAttribute('data-theme'); 
+            const currentLang = root.getAttribute('lang'); 
+             
+            root.setAttribute('dir', 'rtl'); 
+            cartModalContent.style.direction = 'rtl';
+
+            if (currentLang !== 'en') { 
+                root.setAttribute('lang', 'en'); 
+                btnLang.innerText = "العربية"; 
+                btnTheme.innerText = (currentTheme === 'dark') ? "Light Mode" : "Dark Mode"; 
+                 
+                document.getElementById('logoText').innerText = "Mosiqati"; 
+                document.getElementById('main-title').innerText = "Welcome to Mosiqati Music Store"; 
+                 
+                document.getElementById('txt-offers-btn').innerText = "Offers"; 
+                document.getElementById('txt-about-btn').innerText = "About Us"; 
+                document.getElementById('txt-cart-btn').innerText = "Cart"; 
+                document.getElementById('nav-home').setAttribute('title', 'Home'); 
+                document.getElementById('nav-shop').setAttribute('title', 'Store'); 
+                document.getElementById('nav-gifts').setAttribute('title', 'Gifts'); 
+                document.getElementById('nav-offers').setAttribute('title', 'Special Offers'); 
+                document.getElementById('nav-about').setAttribute('title', 'About Us'); 
+                document.getElementById('nav-contact').setAttribute('title', 'Contact Us'); 
+                document.getElementById('nav-cart').setAttribute('title', 'Cart'); 
+                document.getElementById('cart-modal-title').innerText = "Your Cart Items"; 
+                document.getElementById('cart-empty-text').innerText = "Your cart is currently empty!"; 
+                document.getElementById('txt-total-label').innerText = "Total Amount:"; 
+                document.getElementById('btn-clear').innerText = "Close"; 
+                document.getElementById('btn-confirm').innerText = "Confirm Order"; 
+                document.getElementById('footer-contact-title').innerText = "Contact Us"; 
+                document.getElementById('footer-phone').innerText = "📞 Phone: +962 6 222 5229"; 
+                document.getElementById('footer-mobile').innerText = "📱 Mobile: +962 78 060 4466"; 
+                document.getElementById('footer-email').innerText = "✉️ Email: info@mosiqati.com"; 
+                document.getElementById('footer-map-title').innerText = "Site Map"; 
+                document.getElementById('footer-about-title').innerText = "About Store"; 
+                document.getElementById('footer-about-desc').innerText = "We specialize in providing high-quality musical instruments for students and professionals."; 
+                
+                document.getElementById('footer-social-title').innerText = "Follow Us On";
+            } else { 
+                root.setAttribute('lang', 'ar'); 
+                btnLang.innerText = "English"; 
+                btnTheme.innerText = (currentTheme === 'dark') ? "الوضع المضيء" : "الوضع الداكن"; 
+                 
+                document.getElementById('logoText').innerText = "موسيقاتي"; 
+                document.getElementById('main-title').innerText = "مرحباً بك في متجر موسيقاتي للآلات الموسيقية"; 
+                document.getElementById('txt-offers-btn').innerText = "العروض الخاصة"; 
+                document.getElementById('txt-about-btn').innerText = "من نحن"; 
+                document.getElementById('txt-cart-btn').innerText = "السلة"; 
+                document.getElementById('nav-home').setAttribute('title', 'الرئيسية'); 
+                document.getElementById('nav-shop').setAttribute('title', 'المتجر'); 
+                document.getElementById('nav-gifts').setAttribute('title', 'الهدايا'); 
+                document.getElementById('nav-offers').setAttribute('title', 'العروض الخاصة'); 
+                document.getElementById('nav-about').setAttribute('title', 'من نحن'); 
+                document.getElementById('nav-contact').setAttribute('title', 'تواصل معنا'); 
+                document.getElementById('nav-cart').setAttribute('title', 'سلة الطلبات'); 
+                document.getElementById('cart-modal-title').innerText = "محتويات سلة طلباتك"; 
+                document.getElementById('cart-empty-text').innerText = "السلة فارغة حالياً!"; 
+                document.getElementById('txt-total-label').innerText = "المجموع الإجمالي:"; 
+                document.getElementById('btn-clear').innerText = "إغلاق"; 
+                document.getElementById('btn-confirm').innerText = "تأكيد الطلب"; 
+                document.getElementById('footer-contact-title').innerText = "تواصل معنا"; 
+                document.getElementById('footer-phone').innerText = "📞 هاتف: +962 6 222 5229"; 
+                document.getElementById('footer-mobile').innerText = "📱 خلوي: +962 78 060 4466"; 
+                document.getElementById('footer-email').innerText = "✉️ إيميل: info@mosiqati.com"; 
+                document.getElementById('footer-map-title').innerText = "خريطة الموقع"; 
+                document.getElementById('footer-about-title').innerText = "عن متجر المتجر"; 
+                document.getElementById('footer-about-desc').innerText = "نحن متخصصون في توفير الآلات الموسيقية لكافة الطلاب والمحترفين بأعلى معايير الجودة."; 
+                
+                document.getElementById('footer-social-title').innerText = "تابعنا على";
+            } 
+        } 
+    </script> 
+</body> 
+</html>
